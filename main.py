@@ -18,6 +18,8 @@ def main(argv):
         line = src.read().strip()
     if not line or "\n" in line:
         raise SystemExit("entry.txt must be one non-empty line")
+    if len(line) > 200:
+        raise SystemExit("entry exceeds the 200-character cap")
     os.makedirs(os.path.dirname(DEST), exist_ok=True)
     with open(DEST, "w", encoding="utf-8") as dst:
         dst.write(line)
